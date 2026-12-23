@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERIDIAN — Curated Slow Travel &amp; Trip Planner</title>
+  <meta name="description" content="Discover curated destinations, slow-travel itineraries, and an interactive trip budget planner crafted by Meridian." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Meridian Home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">MERIDIAN</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#planner">Trip Planner</a>
+        <a href="#journal">Field Notes</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#planner" class="saved-pill" id="saved-pill" aria-label="View saved destinations in planner">
+          <span>Saved</span>
+          <span class="saved-count" id="saved-count">0</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-coast.svg" alt="" class="hero-img" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Curated Slow Travel · 2026 Edition</p>
+        <h1 class="hero-title">Travel slower.<br /><em>Feel further.</em></h1>
+        <p class="hero-subtitle">
+          Handpicked coastal villages, alpine rail routes, and quiet sanctuaries designed for travelers who prefer depth over checklists.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#destinations" class="btn btn-primary">Explore Destinations</a>
+          <a href="#planner" class="btn btn-ghost">Build Your Budget</a>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <dl class="hero-stats" aria-label="Curated travel highlights">
+          <div>
+            <dt>Curated Guides</dt>
+            <dd>6 Regions</dd>
+          </div>
+          <div>
+            <dt>Average Pace</dt>
+            <dd>7–10 Days</dd>
+          </div>
+          <div>
+            <dt>Local Focus</dt>
+            <dd>100% Independent</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Destinations & Filter Bar -->
+    <section class="section" id="destinations" aria-labelledby="destinations-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Where to next</p>
+            <h2 class="section-title" id="destinations-heading">Curated Destinations</h2>
+          </div>
+          <p class="section-lead">
+            Filter by landscape, search by region, and open any guide for a day-by-day itinerary.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="filter-bar" role="region" aria-label="Destination filters">
+          <div class="search-box">
+            <label class="sr-only" for="destination-search">Search destinations</label>
+            <input
+              type="search"
+              id="destination-search"
+              placeholder="Search city, country, or vibe (e.g. Kyoto, rail, aurora)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-pills" id="style-filters" role="group" aria-label="Filter by travel style">
+            <button type="button" class="pill active" data-style="all">All</button>
+            <button type="button" class="pill" data-style="Coastal">Coastal</button>
+            <button type="button" class="pill" data-style="Culture">Culture</button>
+            <button type="button" class="pill" data-style="Alpine">Alpine</button>
+            <button type="button" class="pill" data-style="Desert">Desert</button>
+            <button type="button" class="pill" data-style="Nordic">Nordic</button>
+            <button type="button" class="pill" data-style="Wilderness">Wilderness</button>
+          </div>
+        </div>
+
+        <!-- Destination Cards Grid -->
+        <div class="destinations-grid" id="destinations-grid" aria-live="polite"></div>
+        <p class="empty-state hidden" id="empty-state">
+          No destinations match that filter. <button type="button" class="link-btn" id="reset-filters-btn">Reset filters</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Signature Experiences -->
+    <section class="section section-tinted" id="experiences" aria-labelledby="experiences-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Ways to wander</p>
+            <h2 class="section-title" id="experiences-heading">Signature Travel Styles</h2>
+          </div>
+          <div class="experience-tabs" role="tablist" aria-label="Travel experiences">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-exp="rail">Scenic Rail</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-exp="culinary">Culinary Trails</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-exp="eco">Off-Grid Lodges</button>
+          </div>
+        </div>
+
+        <div class="experience-panel" id="experience-panel" role="tabpanel">
+          <div class="experience-copy">
+            <span class="exp-badge" id="exp-badge">Slow Transit</span>
+            <h3 id="exp-title">Across Mountain Passes by Panorama Train</h3>
+            <p id="exp-desc">
+              Skip regional flights and watch valleys give way to snow-dusted peaks from wide observation windows. Ideal for linking Zermatt, St. Moritz, and lakeside villages in unhurried comfort.
+            </p>
+            <ul class="exp-highlights" id="exp-highlights">
+              <li>Reserve window seats on morning departures for clear light</li>
+              <li>Pack a compact daypack—luggage transfers handle the rest</li>
+              <li>Pair rail passes with local ferry hops across alpine lakes</li>
+            </ul>
+            <a href="#planner" class="btn btn-secondary">Estimate This Style</a>
+          </div>
+
+          <div class="experience-visual">
+            <img id="exp-img" src="assets/dest-alps.svg" alt="Scenic mountain lake and alpine peaks" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Trip Planner & Budget Estimator -->
+    <section class="section" id="planner" aria-labelledby="planner-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Interactive tool</p>
+            <h2 class="section-title" id="planner-heading">Trip Planner &amp; Budget Estimator</h2>
+          </div>
+          <p class="section-lead">
+            Choose a destination, set your travel pace, and get a transparent cost breakdown before you book.
+          </p>
+        </div>
+
+        <div class="planner-grid">
+          <!-- Controls -->
+          <form class="planner-card planner-controls" id="planner-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="planner-destination">Destination</label>
+              <select id="planner-destination"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="planner-days">Trip Length (<span id="days-output">7</span> days)</label>
+                <input type="range" id="planner-days" min="3" max="21" value="7" />
+              </div>
+
+              <div class="form-group">
+                <label for="planner-travelers">Travelers</label>
+                <div class="stepper" role="group" aria-label="Number of travelers">
+                  <button type="button" id="travelers-dec" aria-label="Decrease travelers">−</button>
+                  <span id="travelers-output" aria-live="polite">2</span>
+                  <button type="button" id="travelers-inc" aria-label="Increase travelers">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="field-label">Travel Comfort Tier</span>
+              <div class="tier-selector" id="tier-selector" role="radiogroup" aria-label="Travel comfort tier">
+                <button type="button" class="tier-btn" data-tier="explorer" aria-checked="false" role="radio">
+                  <strong>Explorer</strong>
+                  <span>Guesthouses &amp; local eats</span>
+                </button>
+                <button type="button" class="tier-btn active" data-tier="boutique" aria-checked="true" role="radio">
+                  <strong>Boutique</strong>
+                  <span>Design stays &amp; guided walks</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="luxury" aria-checked="false" role="radio">
+                  <strong>Luxury</strong>
+                  <span>Private villas &amp; charters</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="saved-trips-box">
+              <div class="saved-trips-header">
+                <span>Saved Shortlist</span>
+                <button type="button" class="link-btn" id="clear-saved-btn">Clear</button>
+              </div>
+              <div class="saved-chips" id="saved-chips">
+                <p class="muted-note">Bookmark destinations above to compare them here.</p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Output Summary -->
+          <div class="planner-card planner-summary" aria-live="polite">
+            <div class="summary-top">
+              <div>
+                <p class="summary-label">Estimated Total Budget</p>
+                <p class="summary-total" id="summary-total">$4,830</p>
+              </div>
+              <span class="summary-per-person" id="summary-per-person">$2,415 / person</span>
+            </div>
+
+            <p class="summary-context" id="summary-context">
+              7 days in Amalfi Coast, Italy · 2 travelers · Boutique tier
+            </p>
+
+            <!-- Stacked Visual Bar -->
+            <div class="cost-bar" aria-hidden="true">
+              <span class="bar-seg seg-flights" id="bar-flights" style="width: 32%"></span>
+              <span class="bar-seg seg-stays" id="bar-stays" style="width: 36%"></span>
+              <span class="bar-seg seg-dining" id="bar-dining" style="width: 18%"></span>
+              <span class="bar-seg seg-activities" id="bar-activities" style="width: 14%"></span>
+            </div>
+
+            <ul class="breakdown-list">
+              <li>
+                <span class="dot dot-flights"></span>
+                <span>Flights &amp; Regional Transit</span>
+                <strong id="cost-flights">$1,560</strong>
+              </li>
+              <li>
+                <span class="dot dot-stays"></span>
+                <span>Accommodations</span>
+                <strong id="cost-stays">$1,750</strong>
+              </li>
+              <li>
+                <span class="dot dot-dining"></span>
+                <span>Food &amp; Cafés</span>
+                <strong id="cost-dining">$840</strong>
+              </li>
+              <li>
+                <span class="dot dot-activities"></span>
+                <span>Guided Experiences &amp; Passes</span>
+                <strong id="cost-activities">$680</strong>
+              </li>
+            </ul>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" id="copy-plan-btn">Copy Trip Summary</button>
+              <span class="copy-status" id="copy-status" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Notes & Interactive Packing Checklist -->
+    <section class="section section-tinted" id="journal" aria-labelledby="journal-heading">
+      <div class="container journal-layout">
+        <div class="journal-articles">
+          <p class="section-kicker">Field notes</p>
+          <h2 class="section-title" id="journal-heading">Dispatches from the Road</h2>
+
+          <div class="article-list">
+            <article class="note-card">
+              <span class="note-meta">5 min read · Packing</span>
+              <h3>The Art of the 35-Liter Carry-On</h3>
+              <p>Why traveling with a single compact bag unlocks spontaneous train connections, cobblestone stairs, and zero baggage-claim delays.</p>
+            </article>
+
+            <article class="note-card">
+              <span class="note-meta">4 min read · Timing</span>
+              <h3>Why Shoulder Season Beats Peak Summer</h3>
+              <p>Visit coastal towns in late May or September for warm water, open family trattorias, and quieter golden-hour viewpoints.</p>
+            </article>
+
+            <article class="note-card">
+              <span class="note-meta">6 min read · Culture</span>
+              <h3>Mornings Before the Tour Buses Arrive</h3>
+              <p>Setting an alarm for 6:30 AM turns crowded landmarks into peaceful neighborhood walks with bakers and espresso bars.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="checklist-card" aria-labelledby="checklist-heading">
+          <div class="checklist-header">
+            <div>
+              <p class="section-kicker">Before you depart</p>
+              <h3 id="checklist-heading">Pre-Flight Checklist</h3>
+            </div>
+            <span class="checklist-progress" id="checklist-progress">0 / 6</span>
+          </div>
+
+          <ul class="checklist-items" id="checklist-items">
+            <li><label><input type="checkbox" data-check="passport" /><span>Passport valid 6+ months beyond return</span></label></li>
+            <li><label><input type="checkbox" data-check="maps" /><span>Download offline maps &amp; translation packs</span></label></li>
+            <li><label><input type="checkbox" data-check="adapter" /><span>Universal power adapter &amp; power bank</span></label></li>
+            <li><label><input type="checkbox" data-check="insurance" /><span>Digital copy of travel insurance &amp; tickets</span></label></li>
+            <li><label><input type="checkbox" data-check="bank" /><span>Notify bank &amp; enable zero-FX travel card</span></label></li>
+            <li><label><input type="checkbox" data-check="bottle" /><span>Collapsible water bottle &amp; light rain shell</span></label></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#top">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span class="brand-name">MERIDIAN</span>
+        </a>
+        <p>Independent slow-travel guides, seasonal routes, and thoughtful tools for curious travelers.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Signature Styles</a>
+        <a href="#planner">Budget Estimator</a>
+        <a href="#journal">Field Notes</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Monthly Postcard</h4>
+        <p>One quiet destination, three hidden cafés, and seasonal flight windows—sent once a month.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Meridian Travel Journal. Crafted for thoughtful journeys.</p>
+    </div>
+  </footer>
+
+  <!-- Itinerary Modal -->
+  <div class="modal-backdrop hidden" id="itinerary-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close itinerary">&times;</button>
+      <div class="modal-hero">
+        <img id="modal-img" src="" alt="" />
+        <span class="modal-badge" id="modal-badge"></span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-title-row">
+          <div>
+            <p class="modal-region" id="modal-region"></p>
+            <h2 id="modal-title"></h2>
+          </div>
+          <p class="modal-price" id="modal-price"></p>
+        </div>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-meta-grid">
+          <div><span>Best Season</span><strong id="modal-season"></strong></div>
+          <div><span>Ideal Stay</span><strong id="modal-duration"></strong></div>
+          <div><span>Local Dish</span><strong id="modal-dish"></strong></div>
+        </div>
+
+        <h3>Suggested 4-Day Rhythm</h3>
+        <ol class="modal-itinerary" id="modal-itinerary"></ol>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-primary" id="modal-plan-btn">Load in Trip Planner</button>
+          <button type="button" class="btn btn-secondary" id="modal-save-btn">Save to Shortlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
